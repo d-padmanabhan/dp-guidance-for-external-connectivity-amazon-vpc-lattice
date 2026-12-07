@@ -55,7 +55,9 @@ jobs:
           gem install cfn-nag -v 0.8.10 --user-install --no-document
           gem_user_dir="$(ruby -e 'print Gem.user_dir')"
           export PATH="${gem_user_dir}/bin:${PATH}"
-          cfn_nag_scan --input-path testing --fail-on-warnings
+          # Failures (F-rules) fail the job; warnings are reported only, matching
+          # the effective behaviour of the previous stelligent/cfn_nag action.
+          cfn_nag_scan --input-path testing
 
   dockerfiles:
     name: hadolint (Dockerfiles)
